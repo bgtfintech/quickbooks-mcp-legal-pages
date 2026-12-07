@@ -8,12 +8,13 @@
 <body>
   <main>
     <h1>Connect or Reconnect QuickBooks</h1>
-    <p>Connection is initiated on the computer running the local MCP server. This page does not collect QuickBooks credentials or perform OAuth authorization.</p>
+    <p>Connection is initiated on the computer running the local MCP server. This page does not collect QuickBooks credentials. During Production authorization, the separate callback page relays Intuit's one-time authorization response to the local computer.</p>
     <ol>
-      <li>Make sure the local server is configured with the Intuit app's production credentials and an HTTPS redirect URI registered with Intuit.</li>
+      <li>Make sure the local server is configured with the Intuit app's Production credentials and <code>https://bgtfintech.github.io/quickbooks-mcp-legal-pages/oauth-callback.html</code> is registered as its redirect URI.</li>
       <li>On that computer, open a terminal in the QuickBooks MCP server folder and run <code>npm run auth</code>.</li>
       <li>Complete sign-in and authorization on Intuit's official website.</li>
     </ol>
+    <p>The callback page receives the temporary authorization response and forwards it to <code>127.0.0.1</code> on the same computer. The app's client secret and resulting tokens are not sent to GitHub Pages.</p>
     <p>Do not enter QuickBooks credentials on this page. For help, contact <a href="mailto:jpb@bgtfintech.com">jpb@bgtfintech.com</a>.</p>
     <p><a href="index.html">Back to app information</a></p>
   </main>

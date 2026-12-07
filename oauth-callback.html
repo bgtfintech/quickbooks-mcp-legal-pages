@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store, max-age=0">
+  <title>Returning to QuickBooks MCP — BGT Fintech</title>
+</head>
+<body>
+  <main>
+    <h1>Returning to the local QuickBooks setup</h1>
+    <p id="status">Forwarding Intuit's temporary authorization response to the local computer…</p>
+    <p>If the automatic return does not start, use this link on the same computer where you ran <code>npm run auth</code>:</p>
+    <p><a id="continue" href="http://127.0.0.1:8000/callback">Continue to local setup</a></p>
+  </main>
+  <script>
+    (() => {
+      const source = new URLSearchParams(window.location.search);
+      const callback = new URL('http://127.0.0.1:8000/callback');
+      const allowedParameters = ['code', 'state', 'realmId', 'error', 'error_description', 'error_uri'];
+
+      for (const name of allowedParameters) {
+        const value = source.get(name);
+        if (value !== null) callback.searchParams.set(name, value);
+      }
+
+      const hasState = source.has('state');
+      const hasResponse = source.has('code') || source.has('error');
+      if (!hasState || !hasResponse) {
+        document.getElementById('status').textContent =
+          'No complete Intuit authorization response was found. Start the connection again from the local setup.';
+        return;
+      }
+
+      const continueLink = document.getElementById('continue');
+      continueLink.href = callback.href;
+      history.replaceState(null, '', window.location.pathname);
+      window.location.replace(callback.href);
+    })();
+  </script>
+</body>
+</html>
